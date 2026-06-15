@@ -6,7 +6,7 @@ DEST="/opt/toyworld"
 
 if [[ $EUID -ne 0 ]]; then
   echo "Нужны права root. Запустите:" >&2
-  echo "  curl -fsSL https://raw.githubusercontent.com/shortisshow-prog/mirigrushek/main/install.sh | sudo bash" >&2
+  echo "  curl -fsSL https://raw.githubusercontent.com/skydisgusting/toyworld/main/install.sh | sudo bash" >&2
   exit 1
 fi
 

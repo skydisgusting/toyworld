@@ -7,10 +7,10 @@
 На чистом Ubuntu-сервере выполните:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shortisshow-prog/mirigrushek/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/skydisgusting/toyworld/main/install.sh | sudo bash
 ```
 
-Скрипт сам поставит git, склонирует репозиторий в `/opt/mirigrushek` и запустит установку
+Скрипт сам поставит git, склонирует репозиторий в `/opt/toyworld` и запустит установку
 (Apache + MySQL + PHP, создание БД, развёртывание сайта).
 
 ## Развёртывание вручную (если репозиторий уже скачан)
@@ -24,7 +24,7 @@ sudo bash setup.sh
 Скрипт:
 1. ставит Apache, MySQL, PHP;
 2. создаёт БД `mirigrushek` со всеми таблицами и связями (`init.sql`);
-3. делает пользователя **root доступным отовсюду** с паролем `Xmpl123!` (для MySQL Workbench), `bind-address = 0.0.0.0`;
+3. делает пользователя **root доступным отовсюду** с паролем `43215678$` (для MySQL Workbench), `bind-address = 0.0.0.0`;
 4. разворачивает сайт и **убирает приветственную страницу Apache** — по адресу сервера сразу открывается каталог товаров.
 
 По завершении скрипт печатает адрес сайта и параметры подключения.
@@ -34,11 +34,11 @@ sudo bash setup.sh
 | Что | Значение |
 |---|---|
 | Сайт | `http://<IP-сервера>/` |
-| MySQL Workbench | host = `<IP>`, port = `3306`, user = `root`, pass = `Xmpl123!` |
+| MySQL Workbench | host = `<IP>`, port = `3306`, user = `root`, pass = `43215678$` |
 | База данных | `mirigrushek` |
-| Вход в приложение | логин = e-mail из задания, пароль = `Xmpl123!` (у всех) |
+| Вход в приложение | логин = e-mail из задания, пароль = `43215678$` (у всех) |
 
-Логин = фамилия латиницей + `@mail.ru`, пароль у всех `Xmpl123!`. Примеры:
+Логин = фамилия латиницей + `@mail.ru`, пароль у всех `43215678$`. Примеры:
 - Администратор — `vorsin@mail.ru`
 - Менеджер — `mikhaylyuk@mail.ru`
 - Авториз. клиент — `stepanov@mail.ru`
@@ -79,7 +79,7 @@ mirigrushek/
 ├── images/             # фото товаров 1..10, picture.png (заглушка), иконки
 ├── web/                # сайт (PHP)
 │   ├── index.php       # каталог + маршрутизация (открывается сразу)
-│   ├── db.php          # подключение к БД (root / Xmpl123!)
+│   ├── db.php          # подключение к БД (root / 43215678$)
 │   ├── common.php      # сессия, роли, единый стиль
 │   └── pages/          # login, logout, orders, product_*, order_*
 └── build/generate_sql.py  # генератор init.sql из import/*.xlsx
