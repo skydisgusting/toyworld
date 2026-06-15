@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 layout_header($isEdit ? "Редактирование заказа №$id" : 'Новый заказ');
 ?>
-<div style="max-width:640px;">
+<div style="max-width:620px;">
   <?php foreach ($errors as $err): ?><div class="msg"><?= e($err) ?></div><?php endforeach; ?>
   <form method="post" style="display:flex; flex-direction:column; gap:12px;">
     <label>Статус заказа
@@ -93,7 +93,7 @@ layout_header($isEdit ? "Редактирование заказа №$id" : 'Н
     <label>Позиции заказа (по строке: <b>АРТИКУЛ КОЛИЧЕСТВО</b>)
       <textarea name="items" rows="5" placeholder="PMEZMH 2&#10;BPV4MM 1"><?= e($itemsText) ?></textarea></label>
     <small>Доступные артикулы: <?= e(implode(', ', $prodList)) ?></small>
-    <div style="display:flex; gap:10px;">
+    <div style="display:flex; gap:8px;">
       <button class="btn accent" type="submit"><?= $isEdit ? 'Сохранить' : 'Создать заказ' ?></button>
       <a class="btn" href="index.php?page=orders">Отмена</a>
     </div>

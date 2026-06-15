@@ -41,10 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 layout_header('Регистрация');
 ?>
-<div style="max-width:420px; margin:0 auto;">
+<div style="max-width:380px; margin:20px auto; background:#fff; border:1px solid #efe7d8; padding:20px;">
   <?php foreach ($errors as $err): ?><div class="msg"><?= e($err) ?></div><?php endforeach; ?>
-  <p>Регистрация создаёт учётную запись <b>авторизированного клиента</b> (просмотр товаров).</p>
-  <form method="post" style="display:flex; flex-direction:column; gap:14px;">
+  <p style="font-size:13px; margin:0 0 12px;">Регистрация создаёт учётную запись <b>авторизированного клиента</b> (просмотр товаров).</p>
+  <form method="post" style="display:flex; flex-direction:column; gap:10px;">
     <label>ФИО
       <input type="text" name="full_name" required value="<?= e($fio) ?>"></label>
     <label>E-mail (логин)
@@ -53,8 +53,8 @@ layout_header('Регистрация');
       <input type="password" name="password" required minlength="6"></label>
     <label>Повторите пароль
       <input type="password" name="password2" required minlength="6"></label>
-    <button class="btn accent" type="submit">Зарегистрироваться</button>
-    <a class="btn" href="index.php?page=login">Уже есть аккаунт? Войти</a>
+    <button class="btn accent" type="submit" style="margin-top:4px;">Зарегистрироваться</button>
+    <a class="btn" href="index.php?page=login" style="text-align:center;">Уже есть аккаунт? Войти</a>
   </form>
 </div>
 <?php layout_footer();

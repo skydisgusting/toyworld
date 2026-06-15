@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 layout_header($isEdit ? 'Редактирование товара' : 'Новый товар');
 ?>
-<div style="max-width:640px;">
+<div style="max-width:620px;">
   <?php foreach ($errors as $err): ?><div class="msg"><?= e($err) ?></div><?php endforeach; ?>
   <form method="post" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:12px;">
     <label>Наименование товара
@@ -113,9 +113,9 @@ layout_header($isEdit ? 'Редактирование товара' : 'Новы�
     <label>Фото (минимум 300×200 px)
       <input type="file" name="photo" accept="image/*"></label>
     <?php if ($isEdit && $p['photo']): ?>
-      <img src="<?= e(photo_src($p['photo'])) ?>" style="max-width:200px;border:1px solid #ccc;border-radius:8px">
+      <img src="<?= e(photo_src($p['photo'])) ?>" style="max-width:200px;border:1px solid #ccc;">
     <?php endif; ?>
-    <div style="display:flex; gap:10px;">
+    <div style="display:flex; gap:8px;">
       <button class="btn accent" type="submit"><?= $isEdit ? 'Сохранить' : 'Добавить' ?></button>
       <a class="btn" href="index.php">Отмена</a>
     </div>

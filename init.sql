@@ -163,16 +163,16 @@ INSERT INTO PickupPoints (id, address) VALUES
 
 
 INSERT INTO Users (id, role_id, full_name, login, password) VALUES
-  (1, 1, 'Ворсин Петр Евгеньевич', 'vorsin@mail.ru', 'Xmpl123!'),
-  (2, 1, 'Старикова Елена Павловна', 'starikova@mail.ru', 'Xmpl123!'),
-  (3, 1, 'Одинцов Серафим Артёмович', 'odintsov@mail.ru', 'Xmpl123!'),
-  (4, 2, 'Михайлюк Анна Вячеславовна', 'mikhaylyuk@mail.ru', 'Xmpl123!'),
-  (5, 2, 'Ситдикова Елена Анатольевна', 'sitdikova@mail.ru', 'Xmpl123!'),
-  (6, 2, 'Никифорова Весения Николаевна', 'nikiforova@mail.ru', 'Xmpl123!'),
-  (7, 3, 'Степанов Михаил Артёмович', 'stepanov@mail.ru', 'Xmpl123!'),
-  (8, 3, 'Ворсин Петр Евгеньевич', 'vorsin2@mail.ru', 'Xmpl123!'),
-  (9, 3, 'Старикова Елена Павловна', 'starikova2@mail.ru', 'Xmpl123!'),
-  (10, 3, 'Сазонов Руслан Германович', 'sazonov@mail.ru', 'Xmpl123!');
+  (1, 1, 'Ворсин Петр Евгеньевич', 'vorsin@mail.ru', '43215678$'),
+  (2, 1, 'Старикова Елена Павловна', 'starikova@mail.ru', '43215678$'),
+  (3, 1, 'Одинцов Серафим Артёмович', 'odintsov@mail.ru', '43215678$'),
+  (4, 2, 'Михайлюк Анна Вячеславовна', 'mikhaylyuk@mail.ru', '43215678$'),
+  (5, 2, 'Ситдикова Елена Анатольевна', 'sitdikova@mail.ru', '43215678$'),
+  (6, 2, 'Никифорова Весения Николаевна', 'nikiforova@mail.ru', '43215678$'),
+  (7, 3, 'Степанов Михаил Артёмович', 'stepanov@mail.ru', '43215678$'),
+  (8, 3, 'Ворсин Петр Евгеньевич', 'vorsin2@mail.ru', '43215678$'),
+  (9, 3, 'Старикова Елена Павловна', 'starikova2@mail.ru', '43215678$'),
+  (10, 3, 'Сазонов Руслан Германович', 'sazonov@mail.ru', '43215678$');
 
 
 INSERT INTO Products (article, name, unit_id, price, supplier_id, manufacturer_id, category_id, discount, stock_qty, description, photo) VALUES
@@ -224,9 +224,9 @@ INSERT INTO OrderItems (order_id, product_article, quantity) VALUES
 
 SET FOREIGN_KEY_CHECKS = 1;
 
-ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';
-CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';
-ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';
+ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '43215678$';
+CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '43215678$';
+ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '43215678$';
 GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' WITH GRANT OPTION;
 GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
 FLUSH PRIVILEGES;

@@ -81,28 +81,30 @@ if ($manage): ?>
   ?>
     <div class="card <?= $state ?>">
       <img class="photo" src="<?= e(photo_src($p['photo'])) ?>" alt="<?= e($p['name']) ?>">
-      <h3><?= e($p['name']) ?></h3>
-      <div class="meta">
-        <span class="badge"><?= e($p['cat_name']) ?></span><br>
-        <?= e($p['description']) ?><br>
-        <small>Поставщик: <?= e($p['sup_name']) ?> · Производитель: <?= e($p['man_name']) ?></small><br>
-        <small>Артикул: <?= e($p['article']) ?> · На складе: <?= (int)$p['stock_qty'] ?> <?= e($p['unit_name']) ?> · Скидка: <?= $discount ?>%</small>
-      </div>
-      <div class="price">
-        <?php if ($discount > 0): ?>
-          <span class="old"><?= number_format($price, 2, ',', ' ') ?> ₽</span>
-          <span class="new"><?= number_format($final, 2, ',', ' ') ?> ₽</span>
-        <?php else: ?>
-          <span class="new"><?= number_format($price, 2, ',', ' ') ?> ₽</span>
+      <div class="card-info">
+        <span class="badge"><?= e($p['cat_name']) ?></span>
+        <h3><?= e($p['name']) ?></h3>
+        <div class="meta">
+          <?= e($p['description']) ?><br>
+          Поставщик: <?= e($p['sup_name']) ?> &middot; Производитель: <?= e($p['man_name']) ?><br>
+          Артикул: <?= e($p['article']) ?> &middot; Склад: <?= (int)$p['stock_qty'] ?> <?= e($p['unit_name']) ?> &middot; Скидка: <?= $discount ?>%
+        </div>
+        <div class="price">
+          <?php if ($discount > 0): ?>
+            <span class="old"><?= number_format($price, 2, ',', ' ') ?> ₽</span>
+            <span class="new"><?= number_format($final, 2, ',', ' ') ?> ₽</span>
+          <?php else: ?>
+            <span class="new"><?= number_format($price, 2, ',', ' ') ?> ₽</span>
+          <?php endif; ?>
+        </div>
+        <?php if (is_admin()): ?>
+          <div style="margin-top:8px; display:flex; gap:6px;">
+            <a class="btn" href="index.php?page=product_edit&article=<?= e($p['article']) ?>">Изменить</a>
+            <a class="btn" href="index.php?page=product_delete&article=<?= e($p['article']) ?>"
+               onclick="return confirm('Удалить товар «<?= e(addslashes($p['name'])) ?>»?');">Удалить</a>
+          </div>
         <?php endif; ?>
       </div>
-      <?php if (is_admin()): ?>
-        <div style="margin-top:10px; display:flex; gap:8px;">
-          <a class="btn" href="index.php?page=product_edit&article=<?= e($p['article']) ?>">Изменить</a>
-          <a class="btn" href="index.php?page=product_delete&article=<?= e($p['article']) ?>"
-             onclick="return confirm('Удалить товар «<?= e(addslashes($p['name'])) ?>»?');">Удалить</a>
-        </div>
-      <?php endif; ?>
     </div>
   <?php endforeach; ?>
   <?php if (!$products): ?><p>Товары не найдены.</p><?php endif; ?>

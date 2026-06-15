@@ -5,7 +5,7 @@ import openpyxl, io, os, datetime, re
 
 BASE = r'C:\Users\Admin03\Downloads\Telegram Desktop\Прил_В4_КОД 09.02.07-2-2026-ПУ\Модуль 1\Прил_2_ОЗ_КОД 09.02.07-2-2026-М1\import'
 OUT  = r'C:\Users\Admin03\Desktop\proekt\mirigrushek\init.sql'
-APP_PASSWORD = 'Xmpl123!'   # all application users get this password (per user's instruction)
+APP_PASSWORD = '43215678$'   # all application users get this password (per user's instruction)
 
 
 def rows(fname):
@@ -283,9 +283,9 @@ w('')
 w('''-- ====================================================================
 --  Пользователь root: доступ отовсюду, все привилегии (для Workbench)
 -- ====================================================================
-ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';
-CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';
-ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';
+ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '43215678$';
+CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '43215678$';
+ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '43215678$';
 GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' WITH GRANT OPTION;
 GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
 FLUSH PRIVILEGES;''')

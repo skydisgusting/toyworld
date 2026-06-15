@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="https://github.com/shortisshow-prog/mirigrushek.git"
-DEST="/opt/mirigrushek"
+REPO_URL="https://github.com/skydisgusting/toyworld.git"
+DEST="/opt/toyworld"
 
 if [[ $EUID -ne 0 ]]; then
   echo "Нужны права root. Запустите:" >&2

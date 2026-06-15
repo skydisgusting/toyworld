@@ -4,7 +4,7 @@ declare(strict_types=1);
 const DB_HOST = '127.0.0.1';
 const DB_NAME = 'mirigrushek';
 const DB_USER = 'root';
-const DB_PASS = 'Xmpl123!';
+const DB_PASS = '43215678$';
 
 function db(): PDO {
     static $pdo = null;

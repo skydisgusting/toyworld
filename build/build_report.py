@@ -137,8 +137,8 @@ table(['Параметр', 'Значение'],
        ['СУБД', 'MySQL 8'],
        ['Язык приложения', 'PHP 8'],
        ['Имя базы данных', 'mirigrushek (кодировка utf8mb4)'],
-       ['Доступ к СУБД (MySQL Workbench)', 'host = <IP>, port = 3306, user = root, пароль Xmpl123!'],
-       ['Вход в приложение', 'логин = фамилия латиницей @mail.ru, пароль Xmpl123!']],
+       ['Доступ к СУБД (MySQL Workbench)', 'host = <IP>, port = 3306, user = root, пароль 43215678$'],
+       ['Вход в приложение', 'логин = фамилия латиницей @mail.ru, пароль 43215678$']],
       [2.6, 4.5])
 
 # ============================ 2. Модуль 1: БД ============================
@@ -296,8 +296,8 @@ code('sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf\n'
      'sudo systemctl restart mysql')
 para('Создал базу данных и таблицы, загрузил данные (см. разделы 2 и Приложение А). '
      'Настроил пользователя root для подключения с любого хоста и выдал ему все права:', after=2)
-code("CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY 'Xmpl123!';\n"
-     "ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY 'Xmpl123!';\n"
+code("CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY '43215678$';\n"
+     "ALTER USER 'root'@'%' IDENTIFIED WITH caching_sha2_password BY '43215678$';\n"
      "GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;\n"
      "FLUSH PRIVILEGES;")
 
@@ -353,7 +353,7 @@ doc.add_heading('8. Проверка работоспособности', level=
 bullets([
     'Сайт открывается по адресу http://<IP-сервера>/ — отображается окно входа, затем каталог.',
     'Вход выполнен под ролями (администратор / менеджер / клиент), права доступа разграничены.',
-    'Подключение в MySQL Workbench: host = <IP>, port = 3306, user = root, пароль Xmpl123!.',
+    'Подключение в MySQL Workbench: host = <IP>, port = 3306, user = root, пароль 43215678$.',
 ])
 para('Проведена отладка: приложение работает корректно, аварийного завершения не происходит '
      '(валидация ввода, обработка исключений, защита связанных записей от удаления). '

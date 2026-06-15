@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DB_NAME="mirigrushek"
-DB_PASS="Xmpl123!"
+DB_PASS="43215678$"
 WEBROOT="/var/www/html"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
